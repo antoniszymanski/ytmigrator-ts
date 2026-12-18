@@ -7,7 +7,6 @@ import { tmpdir } from "node:os"
 import { join, sep } from "node:path"
 import typia from "typia"
 import { LiveVideo } from "youtubei"
-import * as zip from "zip-lib"
 import { UserData, type Playlists, type Subscriptions } from ".."
 import { syncSubscriptions } from "../../sync"
 import { getVideoAuthor, type Youtubei } from "../../Youtubei"
@@ -22,13 +21,7 @@ export class PipePipe {
 
   static async create(archivePath: string, youtubei: Youtubei) {
     const tmpdirPath = await mkdtemp(`${tmpdir()}${sep}`)
-    await zip.extract(archivePath, tmpdirPath, {
-      onEntry(event) {
-        if (event.entryName !== "newpipe.db" && event.entryName !== "newpipe.settings") {
-          event.preventDefault()
-        }
-      },
-    })
+    await new Bun.Archive(Bun.file(archivePath)).extract(tmpdirPath, { glob: ["newpipe.db", "newpipe.settings"] })
     const dbPath = join(tmpdirPath, "newpipe.db")
     const db = new Database(dbPath, { strict: true })
     db.run("PRAGMA journal_mode = WAL")
@@ -39,7 +32,8 @@ export class PipePipe {
     this.db.fileControl(constants.SQLITE_FCNTL_PERSIST_WAL, 0) // Disable persistent WAL (needed on macOS)
     this.db.run("PRAGMA wal_checkpoint(TRUNCATE)") // Checkpoint and truncate the WAL file
     this.db.close(true)
-    await zip.archiveFolder(this.tmpdirPath, this.archivePath, { compressionLevel: 9 })
+    const archive = new Bun.Archive(Bun.file(this.tmpdirPath))
+    await Bun.write(this.archivePath, archive)
     await rm(this.tmpdirPath, { recursive: true, force: true })
   }
 
