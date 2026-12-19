@@ -31,7 +31,7 @@ jobs:
         run: bun install
 
       - name: Compile
-        run: bun run build.ts build --target bun-${{ matrix.target }}
+        run: ./build.sh build --target bun-${{ matrix.target }}
 
       - name: Archive
         run: |
