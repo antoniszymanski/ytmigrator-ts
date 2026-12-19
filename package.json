@@ -22,12 +22,12 @@
     "@optique/man": "^1.4.0",
     "@tsconfig/bun": "^1.0.12",
     "@tsconfig/strictest": "^2.0.9",
-    "@ttsc/unplugin": "^0.40.3",
+    "@ttsc/unplugin": "^0.41.0",
     "@types/bun": "^1.5.0",
     "oxfmt": "^0.83.0",
     "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.1.2000",
-    "ttsc": "^0.40.3",
+    "ttsc": "^0.41.0",
     "typescript": "^7.1.2"
   },
   "trustedDependencies": [
