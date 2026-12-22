@@ -24,7 +24,7 @@
     "@tsconfig/strictest": "^2.0.9",
     "@ttsc/unplugin": "^0.41.0",
     "@types/bun": "^1.5.0",
-    "oxfmt": "^0.83.0",
+    "oxfmt": "^0.84.0",
     "oxlint": "^1.98.0",
     "oxlint-tsgolint": "^7.1.2000",
     "ttsc": "^0.41.0",
